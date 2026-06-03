@@ -7,6 +7,11 @@ class HomeGridContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text('Grid Content');
+    return Center(
+      child: Text(
+        'Grid Content',
+        style: TextStyle(fontSize: 30, color: Colors.green),
+      ),
+    );
   }
 }

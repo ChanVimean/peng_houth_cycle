@@ -3,6 +3,10 @@
         android:label="peng_houth_cycle"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+
+        <meta-data 
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBqLOdnxaNjkVL9KHrGJOmgVAMfclNd6Jc"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
