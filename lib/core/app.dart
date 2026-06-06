@@ -1,6 +1,8 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:peng_houth_cycle/view/home/home_screen.dart';
+import 'package:peng_houth_cycle/view/home/widget/auth/login_screen.dart';
+import 'package:peng_houth_cycle/view/home/widget/auth/signup_screen.dart';
 import 'package:peng_houth_cycle/view/home/widget/favourite_screen.dart';
 import 'package:peng_houth_cycle/view/home/widget/home_grid_content.dart';
 import 'package:peng_houth_cycle/view/home/widget/map_screen.dart';
@@ -15,9 +17,11 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   final screens = [
-    HomeGridContent(),
+    //HomeGridContent(),
+    LoginScreen(),
     MapScreen(),
-    FavouriteScreen(),
+    //FavouriteScreen(),
+    SignupScreen(),
     ProfileScreen(),
   ];
   int index = 1;
@@ -25,7 +29,7 @@ class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     final items = [
-      Icon(Icons.home, size: 30,),
+      Icon(Icons.home, size: 30),
       Icon(Icons.location_city, size: 30),
       Icon(Icons.favorite, size: 30),
       Icon(Icons.person, size: 30),
@@ -33,13 +37,15 @@ class _AppState extends State<App> {
 
     return SafeArea(
       top: false,
+      bottom: false,
       child: Scaffold(
         //backgroundColor: Colors.green,
-        appBar: AppBar(
-          backgroundColor: Colors.green,
-          title: Text("Core App"),
-          centerTitle: true,
-        ),
+        // appBar: AppBar(
+        //   backgroundColor: Colors.green,
+        //   title: Text("Core App"),
+        //   centerTitle: true,
+        // ),
+        extendBody: true,
         body: screens[index],
 
         bottomNavigationBar: Theme(
@@ -47,6 +53,7 @@ class _AppState extends State<App> {
             context,
           ).copyWith(iconTheme: IconThemeData(color: Colors.white)),
           child: CurvedNavigationBar(
+            index: index,
             items: items,
             color: Colors.green,
             buttonBackgroundColor: Colors.green,
